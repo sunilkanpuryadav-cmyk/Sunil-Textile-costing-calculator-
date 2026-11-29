@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>दिव्य हस्तरेखा AI | Palm Astro & Rashifal</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Poppins & Hind for crisp Hindi & Hinglish typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Hind:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for mystical & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'Hind', 'sans-serif'],
+                        serif: ['Cinzel', 'serif'],
+                    },
+                    colors: {
+                        mystic: {
+                            950: '#090414',
+                            900: '#120826',
+                            800: '#1e0e3d',
+                            700: '#2d1659',
+                            gold: '#f5b942',
+                            goldLight: '#ffe082',
+                            goldDark: '#b88214'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090414;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(107, 33, 168, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 85% 75%, rgba(245, 185, 66, 0.15) 0%, transparent 45%);
+            color: #f3f4f6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(30, 14, 61, 0.55);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(245, 185, 66, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #ffe082 0%, #f5b942 50%, #d99b26 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-btn {
+            background: linear-gradient(135deg, #f5b942 0%, #d4941c 100%);
+            color: #120826;
+            box-shadow: 0 4px 15px rgba(245, 185, 66, 0.35);
+            transition: all 0.25s ease;
+        }
+
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 185, 66, 0.55);
+        }
+
+        .gold-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Laser Scan Animation */
+        @keyframes laserScan {
+            0% { top: 5%; opacity: 0.2; }
+            15% { opacity: 1; }
+            85% { opacity: 1; }
+            100% { top: 92%; opacity: 0.2; }
+        }
+
+        .scanner-laser {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #f5b942, #ffffff, #f5b942, transparent);
+            box-shadow: 0 0 18px 4px rgba(245, 185, 66, 0.85);
+            animation: laserScan 2.4s ease-in-out infinite;
+            z-index: 20;
+        }
+
+        /* Palm Nodes Pulse */
+        @keyframes nodePulse {
+            0%, 100% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.5); opacity: 1; box-shadow: 0 0 14px #f5b942; }
+        }
+
+        .palm-node {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffe082;
+            border: 2px solid #f5b942;
+            border-radius: 50%;
+            animation: nodePulse 1.6s infinite ease-in-out;
+            z-index: 15;
+        }
+
+        /* Subtle Spin for Mandala */
+        @keyframes slowSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .mandala-spin {
+            animation: slowSpin 40s linear infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #090414; }
+        ::-webkit-scrollbar-thumb { background: #3b1d73; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f5b942; }
+    </style>
+</head>
+<body class="antialiased selection:bg-mystic-gold selection:text-mystic-950 pb-20">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 transform -translate-x-1/2 z-50 w-11/12 max-w-md pointer-events-none"></div>
+
+    <!-- Header Section -->
+    <header class="sticky top-0 z-40 glass-card border-b border-mystic-gold/20 px-4 py-3">
+        <div class="max-w-3xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-mystic-goldDark to-mystic-gold flex items-center justify-center text-mystic-950 shadow-lg">
+                    <i class="fa-solid fa-hand-sparkles text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg sm:text-xl font-bold gold-gradient-text tracking-wide">DIVYA PALM AI</h1>
+                    <p class="text-[11px] text-purple-200/80">हस्तरेखा एवं वैदिक ज्योतिष विश्लेषण</p>
+                </div>
+            </div>
+            <!-- Optional Settings / API Key Trigger -->
+            <button onclick="toggleSettingsModal()" class="p-2.5 rounded-xl bg-mystic-800/80 border border-mystic-gold/30 text-mystic-gold hover:bg-mystic-700 transition" title="AI Settings">
+                <i class="fa-solid fa-sliders"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-3xl mx-auto px-4 mt-4">
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl glass-card">
+            <button id="tab-palm" onclick="switchTab('palm')" class="py-2.5 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center space-x-2 transition-all gold-btn">
+                <i class="fa-solid fa-hand"></i>
+                <span>हस्तरेखा AI (Palm Scan)</span>
+            </button>
+            <button id="tab-rashifal" onclick="switchTab('rashifal')" class="py-2.5 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center space-x-2 text-purple-200 hover:text-white transition-all">
+                <i class="fa-solid fa-star-and-crescent"></i>
+                <span>आज का राशिफल</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-3xl mx-auto px-4 mt-5">
+
+        <!-- ==================== TAB 1: PALMISTRY AI ==================== -->
+        <section id="section-palm" class="space-y-5">
+            
+            <!-- Step 1: Palm Scanner & Image Upload Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 relative overflow-hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-mystic-goldLight flex items-center gap-2">
+                            <i class="fa-solid fa-camera-retro text-mystic-gold"></i>
+                            1. अपनी हथेली स्कैन करें
+                        </h2>
+                        <p class="text-xs text-purple-200/75 mt-0.5">साफ रोशनी में हथेली की फोटो लें या गैलरी से चुनें</p>
+                    </div>
+                    <span id="scan-status-badge" class="text-xs px-3 py-1 rounded-full bg-purple-900/80 border border-purple-500/40 text-purple-200">
+                        Ready to Scan
+                    </span>
+                </div>
+
+                <!-- Interactive Scanner Viewport -->
+                <div id="scanner-viewport" class="relative w-full h-72 sm:h-80 rounded-2xl bg-mystic-950/90 border-2 border-dashed border-mystic-gold/40 flex flex-col items-center justify-center overflow-hidden">
+                    
+                    <!-- Placeholder Guide SVG when no image/camera -->
+                    <div id="scanner-placeholder" class="text-center p-6 flex flex-col items-center">
+                        <div class="relative w-28 h-28 mb-3 flex items-center justify-center">
+                            <i class="fa-solid fa-sun text-6xl text-mystic-gold/10 absolute mandala-spin"></i>
+                            <i class="fa-regular fa-hand text-5xl text-mystic-gold/80"></i>
+                        </div>
+                        <p class="text-sm font-medium text-purple-100">हथेली का चित्र यहाँ दिखेगा</p>
+                        <p class="text-xs text-purple-300/70 mt-1 max-w-xs">स्पष्ट रेखाओं (जीवन, हृदय, मस्तिष्क रेखा) के लिए सीधा हाथ रखें</p>
+                    </div>
+
+                    <!-- Live Camera Video Stream -->
+                    <video id="camera-video" autoplay playsinline class="hidden w-full h-full object-cover"></video>
+
+                    <!-- Captured / Uploaded Image Preview -->
+                    <img id="palm-preview" alt="Palm Preview" class="hidden w-full h-full object-contain bg-black/60" />
+
+                    <!-- Scanning Animation Overlay (Active during scan) -->
+                    <div id="scan-overlay" class="hidden absolute inset-0 pointer-events-none">
+                        <div class="scanner-laser"></div>
+                        <!-- Simulated AI Palm Line Detection Nodes -->
+                        <div class="palm-node" style="top: 32%; left: 38%; animation-delay: 0.1s;" title="Heart Line"></div>
+                        <div class="palm-node" style="top: 38%; left: 58%; animation-delay: 0.4s;" title="Heart Line"></div>
+                        <div class="palm-node" style="top: 48%; left: 42%; animation-delay: 0.2s;" title="Head Line"></div>
+                        <div class="palm-node" style="top: 55%; left: 62%; animation-delay: 0.6s;" title="Head Line"></div>
+                        <div class="palm-node" style="top: 62%; left: 36%; animation-delay: 0.3s;" title="Life Line"></div>
+                        <div class="palm-node" style="top: 75%; left: 45%; animation-delay: 0.7s;" title="Life Line"></div>
+                        <div class="palm-node" style="top: 52%; left: 50%; animation-delay: 0.5s;" title="Fate Line"></div>
+                        
+                        <!-- Glowing SVG Palm Line Overlay -->
+                        <svg class="w-full h-full opacity-70" viewBox="0 0 200 200" preserveAspectRatio="none">
+                            <!-- Heart Line -->
+                            <path d="M 65 65 Q 100 72 135 60" stroke="#f5b942" stroke-width="1.8" fill="none" stroke-dasharray="4 2"/>
+                            <!-- Head Line -->
+                            <path d="M 68 88 Q 105 95 138 110" stroke="#38bdf8" stroke-width="1.8" fill="none" stroke-dasharray="4 2"/>
+                            <!-- Life Line -->
+                            <path d="M 72 88 Q 65 125 92 155" stroke="#4ade80" stroke-width="1.8" fill="none" stroke-dasharray="4 2"/>
+                            <!-- Fate Line -->
+                            <path d="M 100 150 L 102 75" stroke="#f472b6" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+                        </svg>
+
+                        <div class="absolute bottom-3 left-1/2 transform -translate-x-1/2 bg-mystic-950/90 border border-mystic-gold/50 px-4 py-1.5 rounded-full text-xs text-mystic-goldLight flex items-center gap-2 shadow-lg">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <span id="scan-progress-text">रेखाओं की पहचान हो रही है...</span>
+                        </div>
+                    </div>
+
+                    <!-- Hidden Canvas for Camera Frame Capture -->
+                    <canvas id="capture-canvas" class="hidden"></canvas>
+                </div>
+
+                <!-- Camera & Upload Action Buttons -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
+                    <button id="btn-start-camera" onclick="startCamera()" class="py-3 px-3 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-gold/40 text-sm font-medium flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-video text-mystic-gold"></i>
+                        <span>कैमरा खोलें</span>
+                    </button>
+
+                    <button id="btn-capture-photo" onclick="capturePhoto()" class="hidden py-3 px-3 rounded-xl gold-btn text-sm font-bold flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>फोटो खींचें</span>
+                    </button>
+
+                    <label class="py-3 px-3 rounded-xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-gold/40 text-sm font-medium flex items-center justify-center gap-2 cursor-pointer transition">
+                        <i class="fa-solid fa-image text-mystic-gold"></i>
+                        <span>फोटो अपलोड</span>
+                        <input type="file" id="palm-file-input" accept="image/*" class="hidden" onchange="handleFileUpload(event)">
+                    </label>
+
+                    <button id="btn-demo-palm" onclick="useSamplePalm()" class="col-span-2 sm:col-span-1 py-3 px-3 rounded-xl bg-purple-900/50 hover:bg-purple-800/60 border border-purple-400/30 text-xs sm:text-sm text-purple-200 flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-wand-magic-sparkles text-mystic-gold"></i>
+                        <span>सैंपल हाथ देखें</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Step 2: User Details Form -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+                <h2 class="text-lg font-bold text-mystic-goldLight flex items-center gap-2 mb-4">
+                    <i class="fa-solid fa-user-astronaut text-mystic-gold"></i>
+                    2. अपना विवरण दर्ज करें (User Details)
+                </h2>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Name -->
+                    <div>
+                        <label class="block text-xs font-medium text-purple-200 mb-1.5">आपका पूरा नाम (Name) *</label>
+                        <input type="text" id="user-name" placeholder="जैसे: आरव शर्मा" class="w-full px-4 py-3 rounded-xl bg-mystic-950/80 border border-mystic-gold/30 text-white placeholder-purple-400/50 focus:outline-none focus:border-mystic-gold transition">
+                    </div>
+
+                    <!-- Date of Birth -->
+                    <div>
+                        <label class="block text-xs font-medium text-purple-200 mb-1.5">जन्म तिथि (Date of Birth) *</label>
+                        <input type="date" id="user-dob" class="w-full px-4 py-3 rounded-xl bg-mystic-950/80 border border-mystic-gold/30 text-white focus:outline-none focus:border-mystic-gold transition">
+                    </div>
+
+                    <!-- Gender -->
+                    <div>
+                        <label class="block text-xs font-medium text-purple-200 mb-1.5">लिंग (Gender)</label>
+                        <select id="user-gender" class="w-full px-4 py-3 rounded-xl bg-mystic-950/80 border border-mystic-gold/30 text-white focus:outline-none focus:border-mystic-gold transition">
+                            <option value="Male">पुरुष (Male)</option>
+                            <option value="Female">महिला (Female)</option>
+                            <option value="Other">अन्य (Other)</option>
+                        </select>
+                    </div>
+
+                    <!-- Dominant Hand -->
+                    <div>
+                        <label class="block text-xs font-medium text-purple-200 mb-1.5">मुख्य हाथ (Dominant Hand)</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="hand-right" onclick="selectHand('Right')" class="py-3 px-3 rounded-xl border border-mystic-gold bg-mystic-gold/20 text-mystic-goldLight font-semibold text-sm flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-hand-point-right"></i> दायाँ (Right)
+                            </button>
+                            <button type="button" id="hand-left" onclick="selectHand('Left')" class="py-3 px-3 rounded-xl border border-mystic-gold/30 bg-mystic-950/60 text-purple-200 font-medium text-sm flex items-center justify-center gap-1.5 transition">
+                                <i class="fa-solid fa-hand-point-left"></i> बायाँ (Left)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analyze CTA Button -->
+                <button id="btn-analyze" onclick="startPalmistryAnalysis()" class="w-full mt-6 py-4 px-6 rounded-2xl gold-btn font-bold text-base sm:text-lg flex items-center justify-center gap-3 shadow-xl">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>AI हस्तरेखा भविष्यफल जानें</span>
+                </button>
+            </div>
+
+            <!-- Step 3: Palmistry Analysis Result Section (Hidden Initially) -->
+            <div id="result-section" class="hidden space-y-5 animate-fade-in">
+                
+                <!-- Result Header Card -->
+                <div class="glass-card rounded-3xl p-5 sm:p-6 border-2 border-mystic-gold/50 relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-mystic-gold/20 pb-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-widest text-mystic-gold font-semibold">दिव्य हस्तरेखा रिपोर्ट</span>
+                            <h3 id="res-user-title" class="text-xl sm:text-2xl font-bold text-white mt-0.5">आरव शर्मा की कुंडली एवं हस्तरेखा</h3>
+                            <p id="res-user-meta" class="text-xs text-purple-200/80 mt-1">जन्मतिथि: 15-08-1998 • दायाँ हाथ (Right Hand) • सिंह राशि</p>
+                        </div>
+                        <div class="flex items-center gap-2 self-start sm:self-center bg-mystic-950/80 px-3.5 py-2 rounded-xl border border-mystic-gold/30">
+                            <i class="fa-solid fa-award text-mystic-gold text-xl"></i>
+                            <div>
+                                <div class="text-[10px] text-purple-300">भाग्य स्कोर (Luck Score)</div>
+                                <div id="res-luck-score" class="text-base font-bold text-mystic-goldLight">88% शुभ</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Overall Summary -->
+                    <div class="mt-4 bg-mystic-950/60 p-4 rounded-2xl border border-purple-500/20">
+                        <p id="res-summary" class="text-sm leading-relaxed text-purple-100">
+                            आपकी हथेली में प्रमुख रेखाएं अत्यंत स्पष्ट और सकारात्मक ऊर्जा का संकेत दे रही हैं।
+                        </p>
+                    </div>
+
+                    <!-- Lucky Elements Grid -->
+                    <div class="grid grid-cols-3 gap-2.5 mt-4">
+                        <div class="bg-mystic-950/80 p-3 rounded-2xl border border-mystic-gold/25 text-center">
+                            <i class="fa-solid fa-gem text-emerald-400 text-lg mb-1"></i>
+                            <div class="text-[11px] text-purple-300">शुभ रत्न (Gemstone)</div>
+                            <div id="res-gemstone" class="text-xs sm:text-sm font-bold text-white mt-0.5">पन्ना (Emerald)</div>
+                        </div>
+                        <div class="bg-mystic-950/80 p-3 rounded-2xl border border-mystic-gold/25 text-center">
+                            <i class="fa-solid fa-palette text-amber-400 text-lg mb-1"></i>
+                            <div class="text-[11px] text-purple-300">शुभ रंग (Lucky Color)</div>
+                            <div id="res-color" class="text-xs sm:text-sm font-bold text-white mt-0.5">सुनहरा पीला</div>
+                        </div>
+                        <div class="bg-mystic-950/80 p-3 rounded-2xl border border-mystic-gold/25 text-center">
+                            <i class="fa-solid fa-dice text-sky-400 text-lg mb-1"></i>
+                            <div class="text-[11px] text-purple-300">शुभ अंक (Number)</div>
+                            <div id="res-number" class="text-xs sm:text-sm font-bold text-white mt-0.5">3, 9</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Major Palm Lines Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- 1. जीवन रेखा (Life Line) -->
+                    <div class="glass-card rounded-2xl p-5 border-l-4 border-l-emerald-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-base text-emerald-300 flex items-center gap-2">
+                                <i class="fa-solid fa-heart-pulse"></i> जीवन रेखा (Life Line)
+                            </h4>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/30">स्वास्थ्य एवं आयु</span>
+                        </div>
+                        <p id="res-life-line" class="text-sm text-purple-100/90 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 2. हृदय रेखा (Heart Line) -->
+                    <div class="glass-card rounded-2xl p-5 border-l-4 border-l-rose-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-base text-rose-300 flex items-center gap-2">
+                                <i class="fa-solid fa-heart"></i> हृदय रेखा (Heart Line)
+                            </h4>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-rose-950 text-rose-300 border border-rose-500/30">प्रेम एवं रिश्ते</span>
+                        </div>
+                        <p id="res-heart-line" class="text-sm text-purple-100/90 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 3. मस्तिष्क रेखा (Head Line) -->
+                    <div class="glass-card rounded-2xl p-5 border-l-4 border-l-sky-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-base text-sky-300 flex items-center gap-2">
+                                <i class="fa-solid fa-brain"></i> मस्तिष्क रेखा (Head Line)
+                            </h4>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-sky-950 text-sky-300 border border-sky-500/30">करियर एवं बुद्धि</span>
+                        </div>
+                        <p id="res-head-line" class="text-sm text-purple-100/90 leading-relaxed"></p>
+                    </div>
+
+                    <!-- 4. भाग्य रेखा (Fate Line) -->
+                    <div class="glass-card rounded-2xl p-5 border-l-4 border-l-amber-400">
+                        <div class="flex items-center justify-between mb-2">
+                            <h4 class="font-bold text-base text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-coins"></i> भाग्य रेखा (Fate Line)
+                            </h4>
+                            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-500/30">धन एवं सफलता</span>
+                        </div>
+                        <p id="res-fate-line" class="text-sm text-purple-100/90 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons: WhatsApp Share & Download Report -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                    <button onclick="shareOnWhatsApp()" class="py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>WhatsApp पर शेयर करें</span>
+                    </button>
+
+                    <button onclick="downloadReport()" class="py-3.5 px-5 rounded-2xl bg-mystic-800 hover:bg-mystic-700 border border-mystic-gold/50 text-mystic-goldLight font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition">
+                        <i class="fa-solid fa-file-arrow-down text-lg"></i>
+                        <span>रिपोर्ट डाउनलोड करें (Report)</span>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== TAB 2: DAILY HOROSCOPE (आज का राशिफल) ==================== -->
+        <section id="section-rashifal" class="hidden space-y-5">
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold gold-gradient-text">आज का दैनिक राशिफल</h2>
+                        <p id="today-date-hindi" class="text-xs text-purple-200/80 mt-0.5">सभी 12 राशियों का सटीक भविष्यफल</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-mystic-800 border border-mystic-gold/30 flex items-center justify-center text-mystic-gold">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                </div>
+
+                <!-- 12 Zodiac Signs Grid -->
+                <div id="rashi-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Selected Rashi Prediction Card -->
+            <div id="rashi-detail-card" class="glass-card rounded-3xl p-5 sm:p-6 border border-mystic-gold/40">
+                <div class="flex items-center gap-3.5 border-b border-mystic-gold/20 pb-4">
+                    <div id="rashi-icon-box" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-mystic-gold to-mystic-goldDark text-mystic-950 flex items-center justify-center text-2xl font-bold shadow-lg">
+                        ♈
+                    </div>
+                    <div>
+                        <h3 id="rashi-title" class="text-xl font-bold text-white">मेष राशि (Aries)</h3>
+                        <p id="rashi-subtitle" class="text-xs text-mystic-goldLight">स्वामी ग्रह: मंगल • शुभ रंग: लाल • शुभ अंक: 9</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 space-y-3">
+                    <p id="rashi-prediction" class="text-sm sm:text-base text-purple-100 leading-relaxed">
+                        आज का दिन आपके लिए नई ऊर्जा और आत्मविश्वास लेकर आएगा। कार्यक्षेत्र में आपके प्रयासों की सराहना होगी।
+                    </p>
+                    <div class="grid grid-cols-2 gap-3 pt-2">
+                        <div class="bg-mystic-950/70 p-3 rounded-xl border border-purple-500/20">
+                            <span class="text-[11px] text-purple-300 block">करियर व धन</span>
+                            <span id="rashi-career" class="text-xs font-semibold text-emerald-300">आर्थिक लाभ के योग हैं</span>
+                        </div>
+                        <div class="bg-mystic-950/70 p-3 rounded-xl border border-purple-500/20">
+                            <span class="text-[11px] text-purple-300 block">प्रेम व परिवार</span>
+                            <span id="rashi-love" class="text-xs font-semibold text-rose-300">जीवनसाथी का सहयोग मिलेगा</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="shareRashiWhatsApp()" class="w-full mt-5 py-3 px-4 rounded-xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                    <span>अपना राशिफल WhatsApp पर भेजें</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- API Settings Modal (Optional Gemini API Key Config) -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="glass-card w-full max-w-md rounded-3xl p-6 border border-mystic-gold/40">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-mystic-goldLight flex items-center gap-2">
+                    <i class="fa-solid fa-key text-mystic-gold"></i> Gemini AI सेटिंग्स
+                </h3>
+                <button onclick="toggleSettingsModal()" class="text-purple-300 hover:text-white p-1">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <p class="text-xs text-purple-200/80 leading-relaxed mb-4">
+                यदि आपके पास Google Gemini API Key है, तो आप यहाँ डाल सकते हैं ताकि AI आपकी हथेली की फोटो को लाइव विज़न से पढ़ सके। बिना API Key के भी हमारा <b>वैदिक हस्तरेखा इंजन</b> पूरी तरह काम करता है!
+            </p>
+            <input type="password" id="gemini-api-key-input" placeholder="AIzaSy... (Optional Gemini API Key)" class="w-full px-4 py-3 rounded-xl bg-mystic-950 border border-mystic-gold/30 text-sm text-white mb-4 focus:outline-none focus:border-mystic-gold">
+            <div class="flex gap-2">
+                <button onclick="saveApiKey()" class="flex-1 py-2.5 rounded-xl gold-btn font-bold text-sm">सेव करें (Save)</button>
+                <button onclick="clearApiKey()" class="py-2.5 px-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-300 text-sm">हटाएं</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        // --- GLOBAL STATE ---
+        let currentStream = null;
+        let capturedImageBase64 = null;
+        let capturedImageMime = "image/jpeg";
+        let selectedHand = "Right";
+        let currentReportData = null;
+        let selectedRashiIndex = 0;
+
+        // Default empty API key (Runtime environment or user modal can provide it)
+        const defaultApiKey = ""; 
+
+        // --- 12 RASHIS DATA (HINDI & HINGLISH) ---
+        const rashisData = [
+            {
+                name: "मेष (Aries)", symbol: "♈", lord: "मंगल", color: "लाल", number: "9",
+                prediction: "आज आपके आत्मविश्वास में वृद्धि होगी। रुके हुए काम तेजी से पूरे होंगे। कार्यस्थल पर वरिष्ठ अधिकारियों का सहयोग मिलेगा, लेकिन जल्दबाजी में कोई बड़ा निर्णय न लें।",
+                career: "नए प्रोजेक्ट से लाभ होगा", love: "रिश्तों में मधुरता बनी रहेगी"
+            },
+            {
+                name: "वृषभ (Taurus)", symbol: "♉", lord: "शुक्र", color: "सफेद / क्रीम", number: "6",
+                prediction: "आर्थिक दृष्टिकोण से आज का दिन बेहद शुभ है। धन संचय करने में सफलता मिलेगी। परिवार के साथ अच्छा समय बीतेगा और मानसिक शांति का अनुभव होगा।",
+                career: "अचानक धन लाभ के योग", love: "प्रेम संबंधों में प्रगाढ़ता आएगी"
+            },
+            {
+                name: "मिथुन (Gemini)", symbol: "♊", lord: "बुध", color: "हरा", number: "5",
+                prediction: "आपकी संवाद शैली और बुद्धिमत्ता आज आपको बड़ी सफलता दिलाएगी। व्यापारियों के लिए नए संपर्क फायदेमंद साबित होंगे। सेहत का थोड़ा ध्यान रखें।",
+                career: "पदोन्नति या नई जिम्मेदारी संभव", love: "जीवनसाथी से सरप्राइज मिल सकता है"
+            },
+            {
+                name: "कर्क (Cancer)", symbol: "♋", lord: "चंद्रमा", color: "मोती सफेद", number: "2",
+                prediction: "आज भावनाओं पर नियंत्रण रखें और व्यावहारिक होकर सोचें। घर-परिवार में कोई मांगलिक कार्य की योजना बन सकती है। यात्रा के योग बन रहे हैं।",
+                career: "मेहनत का पूरा फल मिलेगा", love: "परिवार का भावनात्मक सहयोग मिलेगा"
+            },
+            {
+                name: "सिंह (Leo)", symbol: "♌", lord: "सूर्य", color: "सुनहरा (Gold)", number: "1",
+                prediction: "समाज में आपका मान-सम्मान बढ़ेगा। नेतृत्व करने की आपकी क्षमता सबको प्रभावित करेगी। सरकारी या प्रशासनिक कार्यों में सफलता मिलने के प्रबल योग हैं।",
+                career: "व्यापार में बड़ा विस्तार संभव", love: "अहंकार से बचें, प्रेम बढ़ेगा"
+            },
+            {
+                name: "कन्या (Virgo)", symbol: "♍", lord: "बुध", color: "हल्का हरा", number: "5",
+                prediction: "आज आप अपने कार्यों को बहुत व्यवस्थित ढंग से पूरा करेंगे। विद्यार्थियों और प्रतियोगी परीक्षा की तैयारी करने वालों के लिए दिन अत्यंत अनुकूल है।",
+                career: "निवेश के लिए उत्तम समय", love: "पुराने मित्र से मुलाकात होगी"
+            },
+            {
+                name: "तुला (Libra)", symbol: "♎", lord: "शुक्र", color: "गुलाबी", number: "6",
+                prediction: "जीवन में संतुलन बना रहेगा। कला, मीडिया और रचनात्मक कार्यों से जुड़े लोगों को विशेष उपलब्धि मिल सकती है। भौतिक सुख-सुविधाओं में वृद्धि होगी।",
+                career: "साझेदारी के काम में मुनाफा", love: "रोमांटिक शाम बिताने का मौका"
+            },
+            {
+                name: "वृश्चिक (Scorpio)", symbol: "♏", lord: "मंगल", color: "मैरून", number: "8",
+                prediction: "आपकी रहस्यमयी और दृढ़ इच्छाशक्ति आज कठिन चुनौतियों को भी आसान बना देगी। गुप्त शत्रुओं से सावधान रहें और अपनी योजनाएं किसी से साझा न करें।",
+                career: "रिसर्च और तकनीक क्षेत्र में लाभ", love: "विश्वास और समर्पण बढ़ेगा"
+            },
+            {
+                name: "धनु (Sagittarius)", symbol: "♐", lord: "बृहस्पति", color: "पीला", number: "3",
+                prediction: "भाग्य का पूरा साथ मिलेगा। धार्मिक और आध्यात्मिक कार्यों में रुचि बढ़ेगी। उच्च शिक्षा या विदेश से जुड़े मामलों में शुभ समाचार प्राप्त हो सकता है।",
+                career: "भाग्य के बल पर बड़ी सफलता", love: "घर में सुख-शांति का माहौल"
+            },
+            {
+                name: "मकर (Capricorn)", symbol: "♑", lord: "शनि", color: "नीला", number: "8",
+                prediction: "आपकी कड़ी मेहनत और अनुशासन आज रंग लाएगा। करियर में स्थिरता आएगी। प्रॉपर्टी या वाहन खरीदने का विचार बना रहे हैं तो दिन शुभ है।",
+                career: "नई नौकरी के अवसर मिल सकते हैं", love: "संबंधों में गंभीरता और स्थिरता"
+            },
+            {
+                name: "कुंभ (Aquarius)", symbol: "♒", lord: "शनि", color: "आसमानी", number: "4",
+                prediction: "नए विचारों और तकनीक के प्रयोग से आपको लाभ होगा। मित्रों का भरपूर सहयोग मिलेगा। सामाजिक कार्यों में आपकी भागीदारी बढ़ेगी।",
+                career: "इनोवेशन और स्टार्टअप में लाभ", love: "पार्टनर के साथ तालमेल बेहतरीन रहेगा"
+            },
+            {
+                name: "मीन (Pisces)", symbol: "♓", lord: "बृहस्पति", color: "केसरिया", number: "7",
+                prediction: "आज आपकी अंतर्ज्ञान शक्ति (Intuition) बहुत प्रबल रहेगी। रचनात्मक कार्यों में मन लगेगा। खर्चों पर थोड़ा नियंत्रण रखें और स्वास्थ्य के प्रति सचेत रहें।",
+                career: "विदेशी संपर्कों से लाभ संभव", love: "भावनात्मक जुड़ाव गहरा होगा"
+            }
+        ];
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            initRashifalGrid();
+            setHindiDate();
+            const savedKey = localStorage.getItem("palm_astro_gemini_key");
+            if (savedKey) {
+                document.getElementById("gemini-api-key-input").value = savedKey;
+            }
+        };
+
+        function setHindiDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const today = new Date().toLocaleDateString('hi-IN', options);
+            document.getElementById('today-date-hindi').innerText = `${today} • दैनिक राशिफल`;
+        }
+
+        // --- UI NOTIFICATION TOAST (Replaces alert) ---
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            
+            let borderClass = "border-mystic-gold/60 text-mystic-goldLight";
+            let icon = "fa-circle-info";
+            if (type === "error") {
+                borderClass = "border-rose-500 text-rose-200";
+                icon = "fa-triangle-exclamation";
+            } else if (type === "success") {
+                borderClass = "border-emerald-500 text-emerald-200";
+                icon = "fa-circle-check";
+            }
+
+            toast.className = `glass-card ${borderClass} border px-4 py-3 rounded-2xl shadow-2xl mb-2 flex items-center gap-3 text-sm font-medium transition-all duration-300 transform translate-y-0`;
+            toast.innerHTML = `<i class="fa-solid ${icon} text-base"></i><span>${message}</span>`;
+            
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(-10px)";
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // --- TAB NAVIGATION ---
+        function switchTab(tabName) {
+            const palmTab = document.getElementById("tab-palm");
+            const rashiTab = document.getElementById("tab-rashifal");
+            const palmSec = document.getElementById("section-palm");
+            const rashiSec = document.getElementById("section-rashifal");
+
+            if (tabName === "palm") {
+                palmTab.className = "py-2.5 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center space-x-2 transition-all gold-btn";
+                rashiTab.className = "py-2.5 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center space-x-2 text-purple-200 hover:text-white transition-all";
+                palmSec.classList.remove("hidden");
+                rashiSec.classList.add("hidden");
+            } else {
+                rashiTab.className = "py-2.5 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center space-x-2 transition-all gold-btn";
+                palmTab.className = "py-2.5 px-4 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center space-x-2 text-purple-200 hover:text-white transition-all";
+                rashiSec.classList.remove("hidden");
+                palmSec.classList.add("hidden");
+                stopCamera();
+            }
+        }
+
+        // --- HAND SELECTION ---
+        function selectHand(hand) {
+            selectedHand = hand;
+            const rightBtn = document.getElementById("hand-right");
+            const leftBtn = document.getElementById("hand-left");
+
+            if (hand === "Right") {
+                rightBtn.className = "py-3 px-3 rounded-xl border border-mystic-gold bg-mystic-gold/20 text-mystic-goldLight font-semibold text-sm flex items-center justify-center gap-1.5 transition";
+                leftBtn.className = "py-3 px-3 rounded-xl border border-mystic-gold/30 bg-mystic-950/60 text-purple-200 font-medium text-sm flex items-center justify-center gap-1.5 transition";
+            } else {
+                leftBtn.className = "py-3 px-3 rounded-xl border border-mystic-gold bg-mystic-gold/20 text-mystic-goldLight font-semibold text-sm flex items-center justify-center gap-1.5 transition";
+                rightBtn.className = "py-3 px-3 rounded-xl border border-mystic-gold/30 bg-mystic-950/60 text-purple-200 font-medium text-sm flex items-center justify-center gap-1.5 transition";
+            }
+        }
+
+        // --- CAMERA & IMAGE HANDLING ---
+        async function startCamera() {
+            try {
+                stopCamera();
+                const constraints = {
+                    video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 720 } },
+                    audio: false
+                };
+                currentStream = await navigator.mediaDevices.getUserMedia(constraints);
+                const video = document.getElementById("camera-video");
+                video.srcObject = currentStream;
+                
+                document.getElementById("scanner-placeholder").classList.add("hidden");
+                document.getElementById("palm-preview").classList.add("hidden");
+                video.classList.remove("hidden");
+                
+                document.getElementById("btn-start-camera").classList.add("hidden");
+                document.getElementById("btn-capture-photo").classList.remove("hidden");
+                document.getElementById("scan-status-badge").innerText = "Camera Active";
+                showToast("कैमरा चालू हो गया है। अपनी हथेली सामने रखें।", "info");
+            } catch (err) {
+                console.error("Camera error:", err);
+                showToast("कैमरा एक्सेस नहीं मिल पाया। कृपया 'फोटो अपलोड' या 'सैंपल हाथ' चुनें।", "error");
+            }
+        }
+
+        function stopCamera() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+            document.getElementById("camera-video").classList.add("hidden");
+            document.getElementById("btn-start-camera").classList.remove("hidden");
+            document.getElementById("btn-capture-photo").classList.add("hidden");
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById("camera-video");
+            const canvas = document.getElementById("capture-canvas");
+            const preview = document.getElementById("palm-preview");
+
+            if (!video.videoWidth) return;
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+            capturedImageBase64 = dataUrl.split(",")[1];
+            capturedImageMime = "image/jpeg";
+
+            preview.src = dataUrl;
+            preview.classList.remove("hidden");
+            stopCamera();
+
+            document.getElementById("scan-status-badge").innerText = "Palm Captured ✓";
+            triggerQuickScanEffect();
+            showToast("हथेली की फोटो कैप्चर हो गई है!", "success");
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            stopCamera();
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                capturedImageBase64 = dataUrl.split(",")[1];
+                capturedImageMime = file.type || "image/jpeg";
+
+                const preview = document.getElementById("palm-preview");
+                preview.src = dataUrl;
+                preview.classList.remove("hidden");
+                document.getElementById("scanner-placeholder").classList.add("hidden");
+                document.getElementById("scan-status-badge").innerText = "Image Uploaded ✓";
+                
+                triggerQuickScanEffect();
+                showToast("हथेली की फोटो अपलोड हो गई है!", "success");
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function useSamplePalm() {
+            stopCamera();
+            // Create a stylized mystical palm illustration on canvas so no external broken URLs are needed
+            const canvas = document.getElementById("capture-canvas");
+            canvas.width = 400;
+            canvas.height = 400;
+            const ctx = canvas.getContext("2d");
+
+            // Background
+            const grad = ctx.createRadialGradient(200, 200, 20, 200, 200, 200);
+            grad.addColorStop(0, "#2d1659");
+            grad.addColorStop(1, "#090414");
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 400, 400);
+
+            // Stylized Palm Silhouette
+            ctx.strokeStyle = "#f5b942";
+            ctx.lineWidth = 3;
+            ctx.fillStyle = "rgba(245, 185, 66, 0.12)";
+            ctx.beginPath();
+            ctx.moveTo(145, 340);
+            ctx.lineTo(135, 230);
+            ctx.lineTo(100, 185); // Thumb
+            ctx.quadraticCurveTo(90, 170, 108, 165);
+            ctx.lineTo(140, 195);
+            ctx.lineTo(142, 100); // Index
+            ctx.quadraticCurveTo(152, 85, 162, 100);
+            ctx.lineTo(168, 175);
+            ctx.lineTo(182, 80);  // Middle
+            ctx.quadraticCurveTo(194, 65, 205, 80);
+            ctx.lineTo(205, 175);
+            ctx.lineTo(222, 95);  // Ring
+            ctx.quadraticCurveTo(234, 80, 244, 95);
+            ctx.lineTo(238, 185);
+            ctx.lineTo(260, 130); // Pinky
+            ctx.quadraticCurveTo(270, 118, 278, 130);
+            ctx.lineTo(260, 245);
+            ctx.lineTo(245, 340);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Draw Major Palm Lines
+            // Heart Line
+            ctx.strokeStyle = "#fb7185";
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(252, 205); ctx.quadraticCurveTo(200, 215, 155, 190); ctx.stroke();
+            // Head Line
+            ctx.strokeStyle = "#38bdf8";
+            ctx.beginPath(); ctx.moveTo(150, 220); ctx.quadraticCurveTo(195, 230, 248, 250); ctx.stroke();
+            // Life Line
+            ctx.strokeStyle = "#4ade80";
+            ctx.beginPath(); ctx.moveTo(152, 222); ctx.quadraticCurveTo(145, 275, 188, 325); ctx.stroke();
+            // Fate Line
+            ctx.strokeStyle = "#f5b942";
+            ctx.beginPath(); ctx.moveTo(200, 325); ctx.lineTo(202, 190); ctx.stroke();
+
+            const dataUrl = canvas.toDataURL("image/png");
+            capturedImageBase64 = dataUrl.split(",")[1];
+            capturedImageMime = "image/png";
+
+            const preview = document.getElementById("palm-preview");
+            preview.src = dataUrl;
+            preview.classList.remove("hidden");
+            document.getElementById("scanner-placeholder").classList.add("hidden");
+            document.getElementById("scan-status-badge").innerText = "Sample Palm Ready ✓";
+            
+            triggerQuickScanEffect();
+            showToast("सैंपल हथेली लोड की गई है। अब अपना नाम और जन्मतिथि भरें।", "info");
+        }
+
+        function triggerQuickScanEffect() {
+            const overlay = document.getElementById("scan-overlay");
+            overlay.classList.remove("hidden");
+            setTimeout(() => {
+                overlay.classList.add("hidden");
+            }, 2500);
+        }
+
+        // --- SETTINGS MODAL ---
+        function toggleSettingsModal() {
+            const modal = document.getElementById("settings-modal");
+            modal.classList.toggle("hidden");
+        }
+
+        function saveApiKey() {
+            const key = document.getElementById("gemini-api-key-input").value.trim();
+            if (key) {
+                localStorage.setItem("palm_astro_gemini_key", key);
+                showToast("Gemini API Key सफलतापूर्वक सेव हो गई!", "success");
+            }
+            toggleSettingsModal();
+        }
+
+        function clearApiKey() {
+            localStorage.removeItem("palm_astro_gemini_key");
+            document.getElementById("gemini-api-key-input").value = "";
+            showToast("API Key हटा दी गई है। डिफ़ॉल्ट इंजन सक्रिय है।", "info");
+            toggleSettingsModal();
+        }
+
+        // --- ZODIAC HELPER ---
+        function getZodiacFromDOB(dobString) {
+            if (!dobString) return "सिंह (Leo)";
+            const date = new Date(dobString);
+            const day = date.getDate();
+            const month = date.getMonth() + 1;
+
+            if ((month == 3 && day >= 21) || (month == 4 && day <= 19)) return "मेष (Aries)";
+            if ((month == 4 && day >= 20) || (month == 5 && day <= 20)) return "वृषभ (Taurus)";
+            if ((month == 5 && day >= 21) || (month == 6 && day <= 20)) return "मिथुन (Gemini)";
+            if ((month == 6 && day >= 21) || (month == 7 && day <= 22)) return "कर्क (Cancer)";
+            if ((month == 7 && day >= 23) || (month == 8 && day <= 22)) return "सिंह (Leo)";
+            if ((month == 8 && day >= 23) || (month == 9 && day <= 22)) return "कन्या (Virgo)";
+            if ((month == 9 && day >= 23) || (month == 10 && day <= 22)) return "तुला (Libra)";
+            if ((month == 10 && day >= 23) || (month == 11 && day <= 21)) return "वृश्चिक (Scorpio)";
+            if ((month == 11 && day >= 22) || (month == 12 && day <= 21)) return "धनु (Sagittarius)";
+            if ((month == 12 && day >= 22) || (month == 1 && day <= 19)) return "मकर (Capricorn)";
+            if ((month == 1 && day >= 20) || (month == 2 && day <= 18)) return "कुंभ (Aquarius)";
+            return "मीन (Pisces)";
+        }
+
+        // --- CORE PALMISTRY ANALYSIS (GEMINI API + SMART FALLBACK ENGINE) ---
+        async function startPalmistryAnalysis() {
+            const name = document.getElementById("user-name").value.trim();
+            const dob = document.getElementById("user-dob").value;
+            const gender = document.getElementById("user-gender").value;
+
+            if (!name) {
+                showToast("कृपया अपना नाम दर्ज करें!", "error");
+                document.getElementById("user-name").focus();
+                return;
+            }
+            if (!dob) {
+                showToast("कृपया अपनी जन्म तिथि (DOB) चुनें!", "error");
+                document.getElementById("user-dob").focus();
+                return;
+            }
+
+            // If user hasn't uploaded an image yet, load sample palm automatically so visual scan looks great
+            if (!capturedImageBase64) {
+                useSamplePalm();
+            }
+
+            // Start Scanning UI Animation
+            const overlay = document.getElementById("scan-overlay");
+            const progressText = document.getElementById("scan-progress-text");
+            const analyzeBtn = document.getElementById("btn-analyze");
+
+            overlay.classList.remove("hidden");
+            analyzeBtn.disabled = true;
+            analyzeBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>AI हथेली की रेखाएं पढ़ रहा है...</span>`;
+
+            const scanSteps = [
+                "जीवन रेखा (Life Line) स्कैन हो रही है...",
+                "हृदय और मस्तिष्क रेखा का विश्लेषण...",
+                "भाग्य रेखा और ग्रह पर्वतों की गणना..."
+            ];
+            let stepIdx = 0;
+            const stepInterval = setInterval(() => {
+                stepIdx = (stepIdx + 1) % scanSteps.length;
+                progressText.innerText = scanSteps[stepIdx];
+            }, 900);
+
+            const zodiac = getZodiacFromDOB(dob);
+            const activeApiKey = localStorage.getItem("palm_astro_gemini_key") || defaultApiKey;
+
+            let analysisResult = null;
+
+            try {
+                // Attempt Gemini API call
+                analysisResult = await fetchGeminiPalmistry(name, dob, gender, selectedHand, zodiac, activeApiKey);
+            } catch (error) {
+                // Smooth fallback to rich deterministic local engine
+                console.warn("Using local Vedic Palmistry engine:", error.message);
+                await new Promise(resolve => setTimeout(resolve, 2200)); // Ensure scan animation is visible
+                analysisResult = generateLocalVedicReading(name, dob, gender, selectedHand, zodiac);
+            }
+
+            clearInterval(stepInterval);
+            overlay.classList.add("hidden");
+            analyzeBtn.disabled = false;
+            analyzeBtn.innerHTML = `<i class="fa-solid fa-sparkles"></i><span>AI हस्तरेखा भविष्यफल जानें</span>`;
+
+            displayAnalysisResults(name, dob, selectedHand, zodiac, analysisResult);
+        }
+
+        async function fetchGeminiPalmistry(name, dob, gender, hand, zodiac, apiKey) {
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const promptText = `Act as an expert Indian Vedic Palmist (हस्तरेखा विशेषज्ञ) and Astrologer. Analyze the user's palm and astrological details:
+Name: ${name}
+Date of Birth: ${dob}
+Zodiac (Rashi): ${zodiac}
+Gender: ${gender}
+Dominant Hand: ${hand} Hand
+
+Provide a detailed, uplifting, and personalized palmistry reading in natural Hindi mixed with light Hinglish terms (Devanagari script).
+Return strictly a JSON object with these exact keys:
+- "luckScore": string like "89% अत्यंत शुभ"
+- "summary": 2-3 sentences overall summary of their palm lines and destiny in Hindi.
+- "lifeLine": 2-3 sentences analyzing जीवन रेखा (Health, Vitality & Longevity) in Hindi.
+- "heartLine": 2-3 sentences analyzing हृदय रेखा (Love, Marriage & Emotional Relationships) in Hindi.
+- "headLine": 2-3 sentences analyzing मस्तिष्क रेखा (Career, Intelligence & Decision Making) in Hindi.
+- "fateLine": 2-3 sentences analyzing भाग्य रेखा (Wealth, Success & Future Opportunities) in Hindi.
+- "gemstone": Lucky gemstone name in Hindi (e.g., "पुखराज (Yellow Sapphire)")
+- "color": Lucky color in Hindi (e.g., "सुनहरा पीला")
+- "number": Lucky numbers string (e.g., "3, 9")`;
+
+            const parts = [{ text: promptText }];
+            if (capturedImageBase64) {
+                parts.push({
+                    inlineData: {
+                        mimeType: capturedImageMime,
+                        data: capturedImageBase64
+                    }
+                });
+            }
+
+            const payload = {
+                contents: [{ role: "user", parts: parts }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            luckScore: { type: "STRING" },
+                            summary: { type: "STRING" },
+                            lifeLine: { type: "STRING" },
+                            heartLine: { type: "STRING" },
+                            headLine: { type: "STRING" },
+                            fateLine: { type: "STRING" },
+                            gemstone: { type: "STRING" },
+                            color: { type: "STRING" },
+                            number: { type: "STRING" }
+                        },
+                        required: ["luckScore", "summary", "lifeLine", "heartLine", "headLine", "fateLine", "gemstone", "color", "number"]
+                    }
+                }
+            };
+
+            // Exponential backoff retry logic
+            const delays = [1000, 2000];
+            for (let attempt = 0; attempt <= delays.length; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+
+                    const data = await response.json();
+                    const textResponse = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!textResponse) throw new Error("Empty Gemini response");
+
+                    return JSON.parse(textResponse);
+                } catch (err) {
+                    if (attempt === delays.length) throw err;
+                    await new Promise(res => setTimeout(res, delays[attempt]));
+                }
+            }
+        }
+
+        // --- RICH LOCAL VEDIC PALMISTRY ENGINE (Fallback when no API key is configured) ---
+        function generateLocalVedicReading(name, dob, gender, hand, zodiac) {
+            // Create a deterministic hash from name + dob so each user gets unique, consistent predictions
+            const seedStr = `${name.toLowerCase()}-${dob}-${hand}`;
+            let hash = 0;
+            for (let i = 0; i < seedStr.length; i++) {
+                hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+                hash |= 0;
+            }
+            const idx = Math.abs(hash);
+
+            const lifeVariations = [
+                `आपकी ${hand === 'Right' ? 'दाईं' : 'बाईं'} हथेली में जीवन रेखा स्पष्ट, गहरी और शुक्र पर्वत को घेरती हुई चल रही है। यह उत्तम स्वास्थ्य, लंबी आयु और जबरदस्त रोग-प्रतिरोधक क्षमता का प्रतीक है। 30 वर्ष की आयु के बाद आपकी ऊर्जा और जीवनशैली में बड़ा सकारात्मक सुधार दिखेगा।`,
+                `आपकी जीवन रेखा प्रारंभ से ही मजबूत और संतुलित है, जो दर्शाती है कि आप कठिन परिस्थितियों में भी जल्दी संभल जाते हैं। बीच में हल्की सहायक रेखाएं (मंगल रेखा) आपके जीवन में सुरक्षा कवच का काम कर रही हैं। नियमित योग और ध्यान से आपकी ऊर्जा दोगुनी होगी।`,
+                `हथेली में जीवन रेखा का घुमावदार और लंबा होना आपके अंदर असीम उत्साह और यात्रा के प्रति प्रेम को दर्शाता है। आप अपने परिवार के प्रति अत्यंत समर्पित हैं और आपके जीवन में स्थायित्व व सुख-समृद्धि निरंतर बनी रहेगी।`
+            ];
+
+            const heartVariations = [
+                `आपकी हृदय रेखा गुरु पर्वत (तर्जनी उंगली) की ओर झुक रही है, जो बताती है कि आप रिश्तों में बेहद ईमानदार, भावुक और समर्पित हैं। आपके वैवाहिक और प्रेम जीवन में गहरा विश्वास रहेगा और जीवनसाथी का भरपूर सहयोग प्राप्त होगा।`,
+                `हृदय रेखा स्पष्ट और बिना किसी रुकावट के आगे बढ़ रही है, जो आपके उदार स्वभाव और खुशमिजाज व्यक्तित्व का संकेत है। आप अपनों की खुशी के लिए हमेशा आगे रहते हैं। आने वाले समय में रिश्तों में कोई बड़ी खुशखबरी मिल सकती है।`,
+                `आपकी हृदय रेखा और मस्तिष्क रेखा के बीच का संतुलन दिखाता है कि आप दिल और दिमाग दोनों से सोचकर रिश्ते निभाते हैं। आपका जीवनसाथी आपके करियर और लक्ष्यों में आपका सबसे बड़ा संबल बनेगा।`
+            ];
+
+            const headVariations = [
+                `आपकी मस्तिष्क रेखा सीधी और लंबी है, जो तेज बुद्धि, तर्कशक्ति और व्यावहारिक निर्णय लेने की क्षमता को दर्शाती है। आप किसी भी समस्या की जड़ तक पहुँचने में माहिर हैं। तकनीक, प्रबंधन, व्यापार या प्रशासनिक क्षेत्रों में आपको विशेष सफलता मिलेगी।`,
+                `मस्तिष्क रेखा का हल्का झुकाव चंद्र पर्वत की ओर है, जो आपकी अद्भुत कल्पनाशक्ति, रचनात्मकता (Creativity) और दूरदर्शी सोच का प्रमाण है। आप नए आइडियाज पर काम करके अपनी एक अलग पहचान बनाएंगे।`,
+                `जीवन रेखा से स्वतंत्र होकर चलती हुई आपकी मस्तिष्क रेखा आपके आत्मनिर्भर और निडर स्वभाव को दिखाती है। आप दूसरों के विचारों से प्रभावित हुए बिना अपने दम पर बड़े मुकाम हासिल करने की क्षमता रखते हैं।`
+            ];
+
+            const fateVariations = [
+                `आपकी भाग्य रेखा मणिबंध से निकलकर सीधे शनि पर्वत की ओर जा रही है, जो 'राजयोग' के समान फल देती है। जीवन के मध्य भाग में अचानक धन लाभ, पदोन्नति और समाज में उच्च प्रतिष्ठा प्राप्त होने के प्रबल योग हैं।`,
+                `हथेली में सूर्य और भाग्य रेखा का शुभ संयोग बन रहा है। इसका अर्थ है कि आपको पैतृक संपत्ति के साथ-साथ स्वयं के परिश्रम से भी अपार धन-संपत्ति प्राप्त होगी। 28 से 35 वर्ष की आयु के बीच करियर में बड़ा उछाल आएगा।`,
+                `आपकी भाग्य रेखा स्पष्ट रूप से बताती है कि आप अपने भाग्य के निर्माता स्वयं हैं। शुरुआत में थोड़ा संघर्ष रह सकता है, लेकिन आपकी मेहनत आपको आर्थिक रूप से पूरी तरह स्वतंत्र और समृद्ध बनाएगी।`
+            ];
+
+            const gemstones = ["पुखराज (Yellow Sapphire)", "पन्ना (Emerald)", "माणिक्य (Ruby)", "मोती (Pearl)", "नीलम (Blue Sapphire)", "मूंगा (Red Coral)"];
+            const colors = ["सुनहरा पीला (Gold)", "शाही बैंगनी (Royal Purple)", "पन्ना हरा (Emerald Green)", "केसरिया (Saffron)", "आसमानी नीला (Sky Blue)"];
+            const numbers = ["1, 9", "3, 6", "5, 8", "2, 7", "4, 9"];
+            const luckScore = 84 + (idx % 14); // Between 84% and 97%
+
+            return {
+                luckScore: `${luckScore}% अत्यंत शुभ`,
+                summary: `${name} जी, आपकी ${zodiac} राशि और ${hand === 'Right' ? 'दाईं' : 'बाईं'} हथेली की प्रमुख रेखाओं का विश्लेषण बताता है कि आपकी हथेली में 'गजकेसरी' और 'बुधादित्य' योग के शुभ संकेत मौजूद हैं। आपका आने वाला समय उन्नति और आर्थिक मजबूती लेकर आ रहा है।`,
+                lifeLine: lifeVariations[idx % lifeVariations.length],
+                heartLine: heartVariations[(idx + 1) % heartVariations.length],
+                headLine: headVariations[(idx + 2) % headVariations.length],
+                fateLine: fateVariations[(idx + 3) % fateVariations.length],
+                gemstone: gemstones[idx % gemstones.length],
+                color: colors[idx % colors.length],
+                number: numbers[idx % numbers.length]
+            };
+        }
+
+        // --- DISPLAY RESULTS ---
+        function displayAnalysisResults(name, dob, hand, zodiac, data) {
+            currentReportData = { name, dob, hand, zodiac, ...data };
+
+            document.getElementById("res-user-title").innerText = `${name} की दिव्य हस्तरेखा रिपोर्ट`;
+            document.getElementById("res-user-meta").innerText = `जन्मतिथि: ${dob} • ${hand === 'Right' ? 'दायाँ हाथ (Right)' : 'बायाँ हाथ (Left)'} • ${zodiac}`;
+            document.getElementById("res-luck-score").innerText = data.luckScore;
+            document.getElementById("res-summary").innerText = data.summary;
+            document.getElementById("res-gemstone").innerText = data.gemstone;
+            document.getElementById("res-color").innerText = data.color;
+            document.getElementById("res-number").innerText = data.number;
+
+            document.getElementById("res-life-line").innerText = data.lifeLine;
+            document.getElementById("res-heart-line").innerText = data.heartLine;
+            document.getElementById("res-head-line").innerText = data.headLine;
+            document.getElementById("res-fate-line").innerText = data.fateLine;
+
+            const resultSection = document.getElementById("result-section");
+            resultSection.classList.remove("hidden");
+            resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+            showToast("आपकी हस्तरेखा रिपोर्ट तैयार है!", "success");
+        }
+
+        // --- SHARE ON WHATSAPP ---
+        function shareOnWhatsApp() {
+            if (!currentReportData) return;
+            const d = currentReportData;
+            const text = `🔮 *दिव्य हस्तरेखा AI रिपोर्ट (Divya Palm Astro)* 🔮\n\n` +
+                `👤 *नाम:* ${d.name}\n` +
+                `♈ *राशि:* ${d.zodiac}\n` +
+                `✨ *भाग्य स्कोर:* ${d.luckScore}\n\n` +
+                `🌿 *जीवन रेखा (Health):* ${d.lifeLine}\n\n` +
+                `❤️ *हृदय रेखा (Love):* ${d.heartLine}\n\n` +
+                `🧠 *मस्तिष्क रेखा (Career):* ${d.headLine}\n\n` +
+                `💰 *भाग्य रेखा (Wealth):* ${d.fateLine}\n\n` +
+                `💎 *शुभ रत्न:* ${d.gemstone} | 🎨 *शुभ रंग:* ${d.color} | 🔢 *शुभ अंक:* ${d.number}\n\n` +
+                `👉 अपनी हथेली भी फ्री में स्कैन करें!`;
+
+            const encodedText = encodeURIComponent(text);
+            window.open(`https://wa.me/?text=${encodedText}`, "_blank");
+        }
+
+        // --- DOWNLOAD REPORT AS TEXT/HTML FILE ---
+        function downloadReport() {
+            if (!currentReportData) return;
+            const d = currentReportData;
+            const reportContent = `====================================================
+        दिव्य हस्तरेखा AI - वैदिक ज्योतिष रिपोर्ट
+====================================================
+नाम (Name): ${d.name}
+जन्म तिथि (DOB): ${d.dob}
+राशि (Zodiac): ${d.zodiac}
+मुख्य हाथ (Hand): ${d.hand} Hand
+भाग्य स्कोर (Luck Score): ${d.luckScore}
+----------------------------------------------------
+
+[ मुख्य सारांश / SUMMARY ]
+${d.summary}
+
+1. जीवन रेखा (LIFE LINE - स्वास्थ्य एवं आयु):
+${d.lifeLine}
+
+2. हृदय रेखा (HEART LINE - प्रेम एवं रिश्ते):
+${d.heartLine}
+
+3. मस्तिष्क रेखा (HEAD LINE - करियर एवं बुद्धि):
+${d.headLine}
+
+4. भाग्य रेखा (FATE LINE - धन एवं सफलता):
+${d.fateLine}
+
+----------------------------------------------------
+शुभ रत्न (Gemstone): ${d.gemstone}
+शुभ रंग (Lucky Color): ${d.color}
+शुभ अंक (Lucky Number): ${d.number}
+====================================================
+Generated by Divya Palm AI Astrology App`;
+
+            const blob = new Blob([reportContent], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `${d.name.replace(/\s+/g, '_')}_Palm_Astro_Report.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("रिपोर्ट डाउनलोड हो गई है!", "success");
+        }
+
+        // --- DAILY HOROSCOPE (RASHIFAL) LOGIC ---
+        function initRashifalGrid() {
+            const grid = document.getElementById("rashi-grid");
+            grid.innerHTML = "";
+
+            rashisData.forEach((rashi, index) => {
+                const btn = document.createElement("button");
+                btn.id = `rashi-btn-${index}`;
+                btn.onclick = () => selectRashi(index);
+                btn.className = index === 0
+                    ? "p-3 rounded-2xl border border-mystic-gold bg-mystic-gold/20 text-center transition flex flex-col items-center justify-center"
+                    : "p-3 rounded-2xl border border-mystic-gold/20 bg-mystic-950/60 hover:bg-mystic-800/80 text-center transition flex flex-col items-center justify-center";
+
+                btn.innerHTML = `
+                    <span class="text-2xl mb-1 text-mystic-gold">${rashi.symbol}</span>
+                    <span class="text-xs font-semibold text-white">${rashi.name.split(' ')[0]}</span>
+                `;
+                grid.appendChild(btn);
+            });
+
+            selectRashi(0);
+        }
+
+        function selectRashi(index) {
+            selectedRashiIndex = index;
+            const rashi = rashisData[index];
+
+            // Update active styling
+            rashisData.forEach((_, idx) => {
+                const btn = document.getElementById(`rashi-btn-${idx}`);
+                if (idx === index) {
+                    btn.className = "p-3 rounded-2xl border border-mystic-gold bg-mystic-gold/25 text-center transition flex flex-col items-center justify-center shadow-md";
+                } else {
+                    btn.className = "p-3 rounded-2xl border border-mystic-gold/20 bg-mystic-950/60 hover:bg-mystic-800/80 text-center transition flex flex-col items-center justify-center";
+                }
+            });
+
+            document.getElementById("rashi-icon-box").innerText = rashi.symbol;
+            document.getElementById("rashi-title").innerText = `${rashi.name} राशिफल`;
+            document.getElementById("rashi-subtitle").innerText = `स्वामी ग्रह: ${rashi.lord} • शुभ रंग: ${rashi.color} • शुभ अंक: ${rashi.number}`;
+            document.getElementById("rashi-prediction").innerText = rashi.prediction;
+            document.getElementById("rashi-career").innerText = rashi.career;
+            document.getElementById("rashi-love").innerText = rashi.love;
+        }
+
+        function shareRashiWhatsApp() {
+            const r = rashisData[selectedRashiIndex];
+            const text = `🌟 *आज का राशिफल - ${r.name}* 🌟\n\n` +
+                `🪐 *स्वामी ग्रह:* ${r.lord}\n` +
+                `🎨 *शुभ रंग:* ${r.color} | 🔢 *शुभ अंक:* ${r.number}\n\n` +
+                `📜 *भविष्यफल:* ${r.prediction}\n` +
+                `💼 *करियर:* ${r.career}\n` +
+                `❤️ *प्रेम व परिवार:* ${r.love}`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fabric GSM Calculator Pro | Denier & Ne Count</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    /* Custom subtle scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast / Message Box Notification (Replaces alert()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. LOGIN SCREEN (ID & PASSWORD PROTECTION)                            -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200/60">
+      <!-- Top Header Banner -->
+      <div class="bg-gradient-to-r from-indigo-600 to-blue-600 p-6 text-white text-center relative overflow-hidden">
+        <div class="w-14 h-14 bg-white/15 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-3 shadow-inner border border-white/20">
+          <i class="fa-solid fa-layer-group text-2xl text-white"></i>
+        </div>
+        <h1 class="text-xl font-bold tracking-tight">Fabric GSM Calculator</h1>
+        <p class="text-indigo-100 text-xs mt-1">Textile Weight & Count Analysis Portal (Denier & Ne)</p>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="p-6 sm:p-8 space-y-5">
+        <div>
+          <label for="login-id" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            User ID <span class="text-slate-400 font-normal normal-case">(आईडी)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i class="fa-solid fa-user text-sm"></i>
+            </span>
+            <input
+              type="text"
+              id="login-id"
+              required
+              autocomplete="username"
+              placeholder="Enter User ID"
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="login-password" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+            Password <span class="text-slate-400 font-normal normal-case">(पासवर्ड)</span>
+          </label>
+          <div class="relative">
+            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+              <i class="fa-solid fa-lock text-sm"></i>
+            </span>
+            <input
+              type="password"
+              id="login-password"
+              required
+              autocomplete="current-password"
+              placeholder="Enter Password"
+              class="w-full pl-10 pr-10 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+            />
+            <button
+              type="button"
+              id="toggle-login-pwd"
+              title="Show/Hide Password"
+              class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-slate-600"
+            >
+              <i class="fa-solid fa-eye text-sm"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Inline Error Alert -->
+        <div id="login-error" class="hidden bg-rose-50 border border-rose-200 text-rose-700 px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-2">
+          <i class="fa-solid fa-circle-exclamation text-rose-500"></i>
+          <span id="login-error-text">Invalid User ID or Password. Please try again.</span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2 text-sm"
+        >
+          <span>Login to Calculator</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+        <!-- Default Credentials Helper Box -->
+        <div class="pt-3 border-t border-slate-100">
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between text-xs text-slate-600">
+            <div>
+              <span class="font-semibold text-slate-700 block">Default Login Credentials:</span>
+              <span class="mt-0.5 inline-block">ID: <code id="hint-id" class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono text-indigo-600 font-semibold">admin</code></span>
+              <span class="ml-2 inline-block">Pass: <code id="hint-pass" class="bg-white px-1.5 py-0.5 rounded border border-slate-200 font-mono text-indigo-600 font-semibold">gsm123</code></span>
+            </div>
+            <button
+              type="button"
+              id="autofill-demo-btn"
+              class="px-2.5 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-medium rounded-lg transition text-xs shrink-0"
+            >
+              Auto-fill
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MAIN APPLICATION DASHBOARD                                         -->
+  <!-- ===================================================================== -->
+  <div id="app-dashboard" class="hidden flex-1 flex flex-col">
+    <!-- Top Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center text-white shadow-sm shrink-0">
+            <i class="fa-solid fa-layer-group text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="font-bold text-slate-900 text-base sm:text-lg leading-tight">Fabric GSM Calculator</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Denier & Ne
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">Excel-Verified Weaving GSM & Yarn Weight Calculator</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Logged-in Badge -->
+          <span class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-600 bg-slate-100 px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-circle-check text-emerald-500"></i>
+            ID: <strong id="header-user-id" class="text-slate-800">admin</strong>
+          </span>
+
+          <!-- Change ID/Password Settings Button -->
+          <button
+            id="open-settings-btn"
+            class="px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition flex items-center gap-1.5"
+            title="Change Login ID & Password"
+          >
+            <i class="fa-solid fa-key text-indigo-600"></i>
+            <span class="hidden sm:inline">Change ID/Pass</span>
+          </button>
+
+          <!-- Logout Button -->
+          <button
+            id="logout-btn"
+            class="px-3 py-2 text-xs sm:text-sm font-medium text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/70 rounded-xl transition flex items-center gap-1.5"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+      <!-- Global Count System Quick Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
+            <i class="fa-solid fa-scale-balanced"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-slate-800">Yarn Count Unit Mode (काउंट यूनिट चुनें)</h2>
+            <p class="text-xs text-slate-500">Switch globally between <strong>Denier (D)</strong> and <strong>Ne (English Cotton Count)</strong> or customize Warp & Weft separately below.</p>
+          </div>
+        </div>
+
+        <!-- Global Count Toggle Pills -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 self-start sm:self-center shrink-0">
+          <button
+            type="button"
+            id="global-unit-denier"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-indigo-600 text-white shadow-sm"
+          >
+            Denier (D)
+          </button>
+          <button
+            type="button"
+            id="global-unit-ne"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900"
+          >
+            Ne (English Count)
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive Calculator Grid (Inputs Left, Live Results Right) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- LEFT CARD: Input Parameters -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-sliders text-indigo-600"></i>
+              <h3 class="font-bold text-slate-800 text-sm sm:text-base">Fabric Construction Inputs</h3>
+            </div>
+            <button
+              type="button"
+              id="reset-calc-btn"
+              class="text-xs font-medium text-slate-500 hover:text-indigo-600 transition flex items-center gap-1"
+            >
+              <i class="fa-solid fa-rotate-left"></i> Reset
+            </button>
+          </div>
+
+          <div class="p-5 space-y-5">
+            <!-- Quality / Fabric Name -->
+            <div>
+              <label for="calc-name" class="block text-xs font-semibold text-slate-700 mb-1">
+                Fabric Quality / Sort Name <span class="text-slate-400 font-normal">(Optional)</span>
+              </label>
+              <input
+                type="text"
+                id="calc-name"
+                value="New Quality Sample"
+                placeholder="e.g., 60x60 Plain Greige / Cotton Poplin"
+                class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+              />
+            </div>
+
+            <!-- Warp Count & Unit Selector + Weft Count & Unit Selector -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- WARP INPUT -->
+              <div class="p-3.5 rounded-xl bg-indigo-50/50 border border-indigo-100 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="calc-warp" class="text-xs font-bold text-indigo-950 uppercase tracking-wide">
+                    Warp Count (ताना)
+                  </label>
+                  <select
+                    id="calc-warp-unit"
+                    aria-label="Warp Count Unit"
+                    class="text-xs font-semibold bg-white border border-indigo-200 text-indigo-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer"
+                  >
+                    <option value="Denier">Denier (D)</option>
+                    <option value="Ne">Ne (English)</option>
+                  </select>
+                </div>
+                <input
+                  type="number"
+                  id="calc-warp"
+                  step="any"
+                  min="0"
+                  value="60"
+                  placeholder="Enter Warp Count"
+                  class="w-full px-3.5 py-2.5 bg-white border border-indigo-200 rounded-xl text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                />
+                <div class="flex items-center justify-between text-[11px] text-indigo-700 font-medium">
+                  <span>Equivalent:</span>
+                  <span id="warp-equiv-badge" class="font-mono bg-white px-2 py-0.5 rounded border border-indigo-100">60.00 D (88.58 Ne)</span>
+                </div>
+              </div>
+
+              <!-- WEFT INPUT -->
+              <div class="p-3.5 rounded-xl bg-emerald-50/50 border border-emerald-100 space-y-2">
+                <div class="flex items-center justify-between">
+                  <label for="calc-weft" class="text-xs font-bold text-emerald-950 uppercase tracking-wide">
+                    Weft Count (बाना)
+                  </label>
+                  <select
+                    id="calc-weft-unit"
+                    aria-label="Weft Count Unit"
+                    class="text-xs font-semibold bg-white border border-emerald-200 text-emerald-700 rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+                  >
+                    <option value="Denier">Denier (D)</option>
+                    <option value="Ne">Ne (English)</option>
+                  </select>
+                </div>
+                <input
+                  type="number"
+                  id="calc-weft"
+                  step="any"
+                  min="0"
+                  value="60"
+                  placeholder="Enter Weft Count"
+                  class="w-full px-3.5 py-2.5 bg-white border border-emerald-200 rounded-xl text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                />
+                <div class="flex items-center justify-between text-[11px] text-emerald-700 font-medium">
+                  <span>Equivalent:</span>
+                  <span id="weft-equiv-badge" class="font-mono bg-white px-2 py-0.5 rounded border border-emerald-100">60.00 D (88.58 Ne)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Reed (EPI), Pick (PPI), and R.S. Width -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="calc-reed" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Reed / EPI <span class="text-slate-400 font-normal">(Ends/In)</span>
+                </label>
+                <input
+                  type="number"
+                  id="calc-reed"
+                  step="any"
+                  min="0"
+                  value="92"
+                  placeholder="e.g. 92"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label for="calc-pick" class="block text-xs font-semibold text-slate-700 mb-1">
+                  Pick / PPI <span class="text-slate-400 font-normal">(Picks/In)</span>
+                </label>
+                <input
+                  type="number"
+                  id="calc-pick"
+                  step="any"
+                  min="0"
+                  value="80"
+                  placeholder="e.g. 80"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label for="calc-width" class="block text-xs font-semibold text-slate-700 mb-1">
+                  R.S. Width <span class="text-slate-400 font-normal">(Inches)</span>
+                </label>
+                <input
+                  type="number"
+                  id="calc-width"
+                  step="any"
+                  min="0"
+                  value="64"
+                  placeholder="e.g. 64"
+                  class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                />
+              </div>
+            </div>
+
+            <!-- Action Button: Add to Comparison Table -->
+            <div class="pt-1 flex flex-col sm:flex-row gap-3">
+              <button
+                type="button"
+                id="add-to-table-btn"
+                class="flex-1 py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm"
+              >
+                <i class="fa-solid fa-plus-circle"></i>
+                <span>Save & Add to Comparison Sheet</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT CARD: Live Calculated Outputs (Excel Sheet Columns) -->
+        <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl shadow-lg overflow-hidden flex flex-col justify-between border border-slate-800">
+          <div>
+            <div class="px-5 py-4 bg-slate-800/80 border-b border-slate-700/80 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <h3 class="font-bold text-sm sm:text-base tracking-tight">Calculated GSM & Weight</h3>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">LIVE RESULT</span>
+            </div>
+
+            <!-- Primary Hero GSM Highlight -->
+            <div class="p-6 text-center bg-gradient-to-b from-indigo-900/40 to-transparent border-b border-slate-800">
+              <p class="text-xs font-semibold uppercase tracking-widest text-indigo-300">Fabric GSM (g/m²)</p>
+              <div class="mt-1 flex items-baseline justify-center gap-2">
+                <span id="res-gsm" class="text-5xl sm:text-6xl font-extrabold tracking-tight text-white">45.14</span>
+                <span class="text-sm font-medium text-slate-400">g/m²</span>
+              </div>
+              <p id="res-formula-note" class="text-[11px] text-slate-400 mt-2 font-mono">
+                (73.39 g/m × 39.37) / 64"
+              </p>
+            </div>
+
+            <!-- Detailed Excel Output Rows -->
+            <div class="p-5 space-y-3 text-sm">
+              <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-800/60 border border-slate-700/50">
+                <span class="text-slate-300 font-medium">NO. OF ENDS</span>
+                <span id="res-ends" class="font-mono font-bold text-white text-base">5,888</span>
+              </div>
+
+              <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-800/60 border border-slate-700/50">
+                <div>
+                  <span class="text-slate-300 font-medium">WARP WT (g/m)</span>
+                  <span id="res-warp-pct" class="ml-1.5 text-[11px] text-indigo-400 font-semibold">(53.5%)</span>
+                </div>
+                <span id="res-warp-wt" class="font-mono font-bold text-indigo-300 text-base">39.25</span>
+              </div>
+
+              <div class="flex items-center justify-between py-2 px-3 rounded-xl bg-slate-800/60 border border-slate-700/50">
+                <div>
+                  <span class="text-slate-300 font-medium">WEFT WT (g/m)</span>
+                  <span id="res-weft-pct" class="ml-1.5 text-[11px] text-emerald-400 font-semibold">(46.5%)</span>
+                </div>
+                <span id="res-weft-wt" class="font-mono font-bold text-emerald-300 text-base">34.13</span>
+              </div>
+
+              <div class="flex items-center justify-between py-2.5 px-3.5 rounded-xl bg-indigo-950/70 border border-indigo-500/30">
+                <span class="text-indigo-200 font-semibold">FABRIC WT (g/m)</span>
+                <span id="res-fabric-wt" class="font-mono font-extrabold text-amber-300 text-lg">73.39</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warp vs Weft Visual Ratio Bar -->
+          <div class="px-5 pb-5">
+            <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+              <span>Warp Share</span>
+              <span>Weft Share</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden flex">
+              <div id="bar-warp" class="bg-indigo-500 h-full transition-all duration-300" style="width: 53.5%"></div>
+              <div id="bar-weft" class="bg-emerald-500 h-full transition-all duration-300" style="width: 46.5%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 3. EXCEL-STYLE MULTI-ROW COMPARISON & BATCH SHEET                   -->
+      <!-- =================================================================== -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-slate-800 text-sm sm:text-base flex items-center gap-2">
+              <i class="fa-solid fa-table text-emerald-600"></i>
+              <span>Saved Fabric GSM Sheet (Excel Reference & Batch List)</span>
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Pre-loaded with your Excel examples. Click any row to load into the calculator, or export as CSV/Excel.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="restore-samples-btn"
+              class="px-3 py-1.5 text-xs font-medium text-slate-700 bg-white hover:bg-slate-100 border border-slate-300 rounded-xl transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-clock-rotate-left text-slate-500"></i>
+              <span>Load Excel Samples</span>
+            </button>
+            <button
+              type="button"
+              id="export-csv-btn"
+              class="px-3.5 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl shadow-sm transition flex items-center gap-1.5"
+            >
+              <i class="fa-solid fa-file-excel"></i>
+              <span>Export CSV / Excel</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Responsive Horizontal Scroll Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100/90 text-slate-600 border-b border-slate-200 text-[11px] uppercase tracking-wider font-bold">
+                <th class="py-3 px-4">Fabric Quality</th>
+                <th class="py-3 px-3">Warp Count</th>
+                <th class="py-3 px-3">Weft Count</th>
+                <th class="py-3 px-3 text-right">Reed</th>
+                <th class="py-3 px-3 text-right">Pick</th>
+                <th class="py-3 px-3 text-right">R.S. Width</th>
+                <th class="py-3 px-3 text-right bg-slate-200/50">No. of Ends</th>
+                <th class="py-3 px-3 text-right bg-slate-200/50">Warp Wt (g/m)</th>
+                <th class="py-3 px-3 text-right bg-slate-200/50">Weft Wt (g/m)</th>
+                <th class="py-3 px-3 text-right bg-slate-200/50">Fabric Wt (g/m)</th>
+                <th class="py-3 px-4 text-right bg-indigo-50 text-indigo-800">GSM (g/m²)</th>
+                <th class="py-3 px-3 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="gsm-table-body" class="divide-y divide-slate-100">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- 4. FORMULA REFERENCE GUIDE (EXCEL & TEXTILE CONVERSION)             -->
+      <!-- =================================================================== -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center gap-2">
+          <i class="fa-solid fa-square-root-variable text-indigo-600"></i>
+          <span>Formula Reference Guide (Exact Excel & Count Conversion Formulas)</span>
+        </h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="font-bold text-indigo-700 block mb-0.5">1. Ne to Denier Conversion</span>
+            <code class="text-slate-700 font-mono">Denier = 5315 ÷ Ne (English Count)</code>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="font-bold text-slate-800 block mb-0.5">2. No. of Ends</span>
+            <code class="text-slate-700 font-mono">Ends = R.S. Width × Reed (EPI)</code>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="font-bold text-slate-800 block mb-0.5">3. Warp Weight (g/m)</span>
+            <code class="text-slate-700 font-mono">Warp Wt = (No. of Ends × Warp Denier) ÷ 9000</code>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="font-bold text-slate-800 block mb-0.5">4. Weft Weight (g/m)</span>
+            <code class="text-slate-700 font-mono">Weft Wt = (Pick × R.S. Width × Weft Denier) ÷ 9000</code>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <span class="font-bold text-slate-800 block mb-0.5">5. Total Fabric Weight (g/m)</span>
+            <code class="text-slate-700 font-mono">Fabric Wt = Warp Wt (g/m) + Weft Wt (g/m)</code>
+          </div>
+          <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200/70">
+            <span class="font-bold text-indigo-800 block mb-0.5">6. Fabric GSM (g/m²)</span>
+            <code class="text-indigo-900 font-mono font-semibold">GSM = (Fabric Wt (g/m) × 39.37) ÷ R.S. Width</code>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 5. CHANGE LOGIN ID & PASSWORD MODAL                                   -->
+  <!-- ===================================================================== -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-indigo-600"></i>
+          <span>Update Login ID & Password</span>
+        </h3>
+        <button id="close-settings-btn" class="text-slate-400 hover:text-slate-600 p-1">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <form id="settings-form" class="p-5 space-y-4">
+        <div>
+          <label for="new-user-id" class="block text-xs font-semibold text-slate-700 mb-1">New User ID</label>
+          <input
+            type="text"
+            id="new-user-id"
+            required
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <div>
+          <label for="new-user-pass" class="block text-xs font-semibold text-slate-700 mb-1">New Password</label>
+          <input
+            type="text"
+            id="new-user-pass"
+            required
+            class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button
+            type="button"
+            id="cancel-settings-btn"
+            class="px-4 py-2 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition"
+          >
+            Save New Credentials
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * Textile GSM Calculator Application
+     * Implements exact Excel formulas and Denier <-> Ne (English Count) conversion.
+     */
+    (function () {
+      // Storage Keys
+      const CRED_KEY = 'gsm_app_credentials_v1';
+      const AUTH_KEY = 'gsm_app_session_v1';
+      const ROWS_KEY = 'gsm_app_rows_v1';
+
+      // Default Credentials
+      const DEFAULT_CREDS = { id: 'admin', pass: 'gsm123' };
+
+      // Pre-loaded Examples matching the user's Excel sheet
+      const EXCEL_SAMPLES = [
+        { id: 1, name: 'Example Fabric 1', warpVal: 60, warpUnit: 'Denier', weftVal: 60, weftUnit: 'Denier', reed: 92, pick: 80, width: 64 },
+        { id: 2, name: 'Example Fabric 2', warpVal: 50, warpUnit: 'Denier', weftVal: 150, weftUnit: 'Denier', reed: 100, pick: 60, width: 58 },
+        { id: 3, name: 'Example Fabric 3', warpVal: 75, warpUnit: 'Denier', weftVal: 300, weftUnit: 'Denier', reed: 80, pick: 50, width: 63 },
+        { id: 4, name: 'Sample 4', warpVal: 120, warpUnit: 'Denier', weftVal: 88, weftUnit: 'Denier', reed: 170, pick: 98, width: 64 },
+        { id: 5, name: 'Sample 5', warpVal: 80, warpUnit: 'Denier', weftVal: 60, weftUnit: 'Denier', reed: 118, pick: 80, width: 64 }
+      ];
+
+      // DOM References
+      const loginScreen = document.getElementById('login-screen');
+      const appDashboard = document.getElementById('app-dashboard');
+      const loginForm = document.getElementById('login-form');
+      const loginIdInput = document.getElementById('login-id');
+      const loginPassInput = document.getElementById('login-password');
+      const loginError = document.getElementById('login-error');
+      const loginErrorText = document.getElementById('login-error-text');
+      const toggleLoginPwdBtn = document.getElementById('toggle-login-pwd');
+      const autofillDemoBtn = document.getElementById('autofill-demo-btn');
+      const hintIdEl = document.getElementById('hint-id');
+      const hintPassEl = document.getElementById('hint-pass');
+      const headerUserIdEl = document.getElementById('header-user-id');
+
+      // Calculator Inputs
+      const calcName = document.getElementById('calc-name');
+      const calcWarp = document.getElementById('calc-warp');
+      const calcWarpUnit = document.getElementById('calc-warp-unit');
+      const calcWeft = document.getElementById('calc-weft');
+      const calcWeftUnit = document.getElementById('calc-weft-unit');
+      const calcReed = document.getElementById('calc-reed');
+      const calcPick = document.getElementById('calc-pick');
+      const calcWidth = document.getElementById('calc-width');
+      const warpEquivBadge = document.getElementById('warp-equiv-badge');
+      const weftEquivBadge = document.getElementById('weft-equiv-badge');
+
+      // Global Toggle Buttons
+      const globalDenierBtn = document.getElementById('global-unit-denier');
+      const globalNeBtn = document.getElementById('global-unit-ne');
+
+      // Calculator Result Elements
+      const resGsm = document.getElementById('res-gsm');
+      const resFormulaNote = document.getElementById('res-formula-note');
+      const resEnds = document.getElementById('res-ends');
+      const resWarpWt = document.getElementById('res-warp-wt');
+      const resWeftWt = document.getElementById('res-weft-wt');
+      const resFabricWt = document.getElementById('res-fabric-wt');
+      const resWarpPct = document.getElementById('res-warp-pct');
+      const resWeftPct = document.getElementById('res-weft-pct');
+      const barWarp = document.getElementById('bar-warp');
+      const barWeft = document.getElementById('bar-weft');
+
+      // Table & Modal Elements
+      const gsmTableBody = document.getElementById('gsm-table-body');
+      const settingsModal = document.getElementById('settings-modal');
+      const settingsForm = document.getElementById('settings-form');
+      const newUserIdInput = document.getElementById('new-user-id');
+      const newUserPassInput = document.getElementById('new-user-pass');
+
+      // Application State
+      let savedRows = [];
+
+      /**
+       * Helper: Custom Toast Notification (Never uses alert())
+       */
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colors = {
+          success: 'bg-slate-900 text-white border-emerald-500',
+          info: 'bg-indigo-600 text-white border-indigo-400',
+          error: 'bg-rose-600 text-white border-rose-400'
+        };
+        const icons = {
+          success: 'fa-circle-check text-emerald-400',
+          info: 'fa-circle-info text-indigo-200',
+          error: 'fa-triangle-exclamation text-rose-200'
+        };
+
+        toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs font-medium transition-all duration-300 transform translate-y-0 opacity-100 ${colors[type] || colors.success}`;
+        toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} text-sm"></i><span>${message}</span>`;
+
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.classList.add('opacity-0', '-translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 2800);
+      }
+
+      /**
+       * Helper: Retrieve stored credentials or fallback to default
+       */
+      function getCredentials() {
+        try {
+          const raw = localStorage.getItem(CRED_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.id && parsed.pass) return parsed;
+          }
+        } catch (e) {
+          console.error('Credential read error:', e);
+        }
+        return DEFAULT_CREDS;
+      }
+
+      /**
+       * Convert Yarn Count to Denier
+       * Formula: Denier = 5315 / Ne
+       */
+      function toDenier(value, unit) {
+        const num = parseFloat(value);
+        if (!num || num <= 0) return 0;
+        if (unit === 'Ne') {
+          return 5315 / num;
+        }
+        return num; // Already Denier
+      }
+
+      /**
+       * Core Excel GSM Calculation Engine
+       */
+      function computeFabricMetrics({ warpVal, warpUnit, weftVal, weftUnit, reed, pick, width }) {
+        const warpDenier = toDenier(warpVal, warpUnit);
+        const weftDenier = toDenier(weftVal, weftUnit);
+        const r = Math.max(0, parseFloat(reed) || 0);
+        const p = Math.max(0, parseFloat(pick) || 0);
+        const w = Math.max(0, parseFloat(width) || 0);
+
+        // Excel Formula 1: NO. OF ENDS = R.S. Width * Reed
+        const noOfEnds = w * r;
+
+        // Excel Formula 2: WARP WT (g/m) = (No. of Ends * Warp_Denier) / 9000
+        const warpWt = (noOfEnds * warpDenier) / 9000;
+
+        // Excel Formula 3: WEFT WT (g/m) = (Pick * R.S. Width * Weft_Denier) / 9000
+        const weftWt = (p * w * weftDenier) / 9000;
+
+        // Excel Formula 4: FABRIC WT (g/m) = Warp Wt + Weft Wt
+        const fabricWt = warpWt + weftWt;
+
+        // Excel Formula 5: GSM (g/m²) = (Fabric Wt * 39.37) / R.S. Width
+        const gsm = w > 0 ? (fabricWt * 39.37) / w : 0;
+
+        return {
+          warpDenier,
+          weftDenier,
+          noOfEnds,
+          warpWt,
+          weftWt,
+          fabricWt,
+          gsm
+        };
+      }
+
+      /**
+       * Update Live Calculator UI on any input change
+       */
+      function updateLiveCalculator() {
+        const warpVal = parseFloat(calcWarp.value) || 0;
+        const warpUnit = calcWarpUnit.value;
+        const weftVal = parseFloat(calcWeft.value) || 0;
+        const weftUnit = calcWeftUnit.value;
+        const reed = parseFloat(calcReed.value) || 0;
+        const pick = parseFloat(calcPick.value) || 0;
+        const width = parseFloat(calcWidth.value) || 0;
+
+        // Update Equivalent Conversion Badges
+        if (warpVal > 0) {
+          if (warpUnit === 'Denier') {
+            const neEq = 5315 / warpVal;
+            warpEquivBadge.textContent = `${warpVal.toFixed(2)} D  ≈  ${neEq.toFixed(2)} Ne`;
+          } else {
+            const denEq = 5315 / warpVal;
+            warpEquivBadge.textContent = `${warpVal.toFixed(2)} Ne  =  ${denEq.toFixed(2)} D`;
+          }
+        } else {
+          warpEquivBadge.textContent = '0.00 D';
+        }
+
+        if (weftVal > 0) {
+          if (weftUnit === 'Denier') {
+            const neEq = 5315 / weftVal;
+            weftEquivBadge.textContent = `${weftVal.toFixed(2)} D  ≈  ${neEq.toFixed(2)} Ne`;
+          } else {
+            const denEq = 5315 / weftVal;
+            weftEquivBadge.textContent = `${weftVal.toFixed(2)} Ne  =  ${denEq.toFixed(2)} D`;
+          }
+        } else {
+          weftEquivBadge.textContent = '0.00 D';
+        }
+
+        // Sync global toggle visual state
+        updateGlobalToggleUI();
+
+        // Calculate Metrics
+        const m = computeFabricMetrics({ warpVal, warpUnit, weftVal, weftUnit, reed, pick, width });
+
+        // Render Results
+        resGsm.textContent = m.gsm.toFixed(2);
+        resEnds.textContent = Math.round(m.noOfEnds).toLocaleString('en-US');
+        resWarpWt.textContent = m.warpWt.toFixed(2);
+        resWeftWt.textContent = m.weftWt.toFixed(2);
+        resFabricWt.textContent = m.fabricWt.toFixed(2);
+        resFormulaNote.textContent = `(${m.fabricWt.toFixed(2)} g/m × 39.37) ÷ ${width}"`;
+
+        // Warp / Weft Percentage Breakdown
+        const warpPct = m.fabricWt > 0 ? (m.warpWt / m.fabricWt) * 100 : 50;
+        const weftPct = m.fabricWt > 0 ? (m.weftWt / m.fabricWt) * 100 : 50;
+        resWarpPct.textContent = `(${warpPct.toFixed(1)}%)`;
+        resWeftPct.textContent = `(${weftPct.toFixed(1)}%)`;
+        barWarp.style.width = `${warpPct.toFixed(1)}%`;
+        barWeft.style.width = `${weftPct.toFixed(1)}%`;
+      }
+
+      /**
+       * Sync Global Count Toggle UI
+       */
+      function updateGlobalToggleUI() {
+        const bothDenier = calcWarpUnit.value === 'Denier' && calcWeftUnit.value === 'Denier';
+        const bothNe = calcWarpUnit.value === 'Ne' && calcWeftUnit.value === 'Ne';
+
+        const activeClasses = ['bg-indigo-600', 'text-white', 'shadow-sm'];
+        const inactiveClasses = ['text-slate-600', 'hover:text-slate-900'];
+
+        if (bothDenier) {
+          globalDenierBtn.classList.add(...activeClasses);
+          globalDenierBtn.classList.remove(...inactiveClasses);
+          globalNeBtn.classList.remove(...activeClasses);
+          globalNeBtn.classList.add(...inactiveClasses);
+        } else if (bothNe) {
+          globalNeBtn.classList.add(...activeClasses);
+          globalNeBtn.classList.remove(...inactiveClasses);
+          globalDenierBtn.classList.remove(...activeClasses);
+          globalDenierBtn.classList.add(...inactiveClasses);
+        } else {
+          // Mixed units selected individually
+          globalDenierBtn.classList.remove(...activeClasses);
+          globalDenierBtn.classList.add(...inactiveClasses);
+          globalNeBtn.classList.remove(...activeClasses);
+          globalNeBtn.classList.add(...inactiveClasses);
+        }
+      }
+
+      /**
+       * Render Multi-Row Comparison Table
+       */
+      function renderTable() {
+        if (!savedRows.length) {
+          gsmTableBody.innerHTML = `
+            <tr>
+              <td colspan="12" class="py-8 text-center text-slate-400 text-xs">
+                No fabric entries yet. Use the calculator above to add rows or click "Load Excel Samples".
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        gsmTableBody.innerHTML = savedRows.map((row) => {
+          const m = computeFabricMetrics(row);
+          const warpLabel = row.warpUnit === 'Ne'
+            ? `<span class="font-semibold text-indigo-700">${row.warpVal} Ne</span> <span class="text-[10px] text-slate-400">(${m.warpDenier.toFixed(1)}D)</span>`
+            : `<span class="font-semibold text-slate-800">${row.warpVal} D</span>`;
+
+          const weftLabel = row.weftUnit === 'Ne'
+            ? `<span class="font-semibold text-emerald-700">${row.weftVal} Ne</span> <span class="text-[10px] text-slate-400">(${m.weftDenier.toFixed(1)}D)</span>`
+            : `<span class="font-semibold text-slate-800">${row.weftVal} D</span>`;
+
+          return `
+            <tr class="hover:bg-indigo-50/40 transition group">
+              <td class="py-3 px-4 font-semibold text-slate-800 whitespace-nowrap">${escapeHtml(row.name || 'Untitled Fabric')}</td>
+              <td class="py-3 px-3 whitespace-nowrap">${warpLabel}</td>
+              <td class="py-3 px-3 whitespace-nowrap">${weftLabel}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-700">${row.reed}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-700">${row.pick}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-700">${row.width}"</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-700 bg-slate-50/70">${Math.round(m.noOfEnds).toLocaleString('en-US')}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-700 bg-slate-50/70">${m.warpWt.toFixed(2)}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-700 bg-slate-50/70">${m.weftWt.toFixed(2)}</td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-slate-800 bg-slate-50/70">${m.fabricWt.toFixed(2)}</td>
+              <td class="py-3 px-4 text-right font-mono font-extrabold text-indigo-700 bg-indigo-50/40">${m.gsm.toFixed(2)}</td>
+              <td class="py-3 px-3 text-center whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <button
+                    type="button"
+                    data-action="load"
+                    data-id="${row.id}"
+                    title="Load into Calculator"
+                    class="p-1.5 text-indigo-600 hover:bg-indigo-100 rounded-lg transition"
+                  >
+                    <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  </button>
+                  <button
+                    type="button"
+                    data-action="delete"
+                    data-id="${row.id}"
+                    title="Delete Row"
+                    class="p-1.5 text-rose-500 hover:bg-rose-100 rounded-lg transition"
+                  >
+                    <i class="fa-solid fa-trash-can text-xs"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function persistRows() {
+        try {
+          localStorage.setItem(ROWS_KEY, JSON.stringify(savedRows));
+        } catch (e) {
+          console.error('Failed saving rows:', e);
+        }
+      }
+
+      function loadInitialRows() {
+        try {
+          const raw = localStorage.getItem(ROWS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              savedRows = parsed;
+              return;
+            }
+          }
+        } catch (e) {
+          console.error(e);
+        }
+        savedRows = JSON.parse(JSON.stringify(EXCEL_SAMPLES));
+        persistRows();
+      }
+
+      /**
+       * Export Saved Rows to CSV (Compatible with Microsoft Excel)
+       */
+      function exportTableToCSV() {
+        if (!savedRows.length) {
+          showToast('No rows to export.', 'error');
+          return;
+        }
+        const headers = [
+          'Fabric Quality',
+          'Warp Count',
+          'Warp Unit',
+          'Warp Denier Eq',
+          'Weft Count',
+          'Weft Unit',
+          'Weft Denier Eq',
+          'Reed (EPI)',
+          'Pick (PPI)',
+          'R.S. Width (In)',
+          'NO. OF ENDS',
+          'WARP WT (g/m)',
+          'WEFT WT (g/m)',
+          'FABRIC WT (g/m)',
+          'GSM (g/m2)'
+        ];
+
+        const csvLines = [headers.join(',')];
+
+        savedRows.forEach((row) => {
+          const m = computeFabricMetrics(row);
+          const line = [
+            `"${String(row.name || '').replace(/"/g, '""')}"`,
+            row.warpVal,
+            row.warpUnit,
+            m.warpDenier.toFixed(2),
+            row.weftVal,
+            row.weftUnit,
+            m.weftDenier.toFixed(2),
+            row.reed,
+            row.pick,
+            row.width,
+            Math.round(m.noOfEnds),
+            m.warpWt.toFixed(2),
+            m.weftWt.toFixed(2),
+            m.fabricWt.toFixed(2),
+            m.gsm.toFixed(2)
+          ];
+          csvLines.push(line.join(','));
+        });
+
+        const blob = new Blob([csvLines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = `Fabric_GSM_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Excel CSV file downloaded successfully!');
+      }
+
+      /**
+       * Authentication State Management
+       */
+      function checkAuth() {
+        const creds = getCredentials();
+        hintIdEl.textContent = creds.id;
+        hintPassEl.textContent = creds.pass;
+
+        const isLoggedIn = sessionStorage.getItem(AUTH_KEY) === 'true';
+        if (isLoggedIn) {
+          loginScreen.classList.add('hidden');
+          appDashboard.classList.remove('hidden');
+          headerUserIdEl.textContent = creds.id;
+        } else {
+          appDashboard.classList.add('hidden');
+          loginScreen.classList.remove('hidden');
+        }
+      }
+
+      // Login Form Submit
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const creds = getCredentials();
+        const enteredId = loginIdInput.value.trim();
+        const enteredPass = loginPassInput.value;
+
+        if (enteredId === creds.id && enteredPass === creds.pass) {
+          loginError.classList.add('hidden');
+          sessionStorage.setItem(AUTH_KEY, 'true');
+          checkAuth();
+          showToast(`Welcome back, ${creds.id}!`);
+        } else {
+          loginErrorText.textContent = 'Incorrect User ID or Password. Please check and try again.';
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      // Toggle Password Visibility
+      toggleLoginPwdBtn.addEventListener('click', () => {
+        const isPwd = loginPassInput.type === 'password';
+        loginPassInput.type = isPwd ? 'text' : 'password';
+        toggleLoginPwdBtn.innerHTML = isPwd
+          ? '<i class="fa-solid fa-eye-slash text-sm"></i>'
+          : '<i class="fa-solid fa-eye text-sm"></i>';
+      });
+
+      // Auto-fill Credentials Button
+      autofillDemoBtn.addEventListener('click', () => {
+        const creds = getCredentials();
+        loginIdInput.value = creds.id;
+        loginPassInput.value = creds.pass;
+        loginError.classList.add('hidden');
+      });
+
+      // Logout Button
+      document.getElementById('logout-btn').addEventListener('click', () => {
+        sessionStorage.removeItem(AUTH_KEY);
+        loginPassInput.value = '';
+        checkAuth();
+        showToast('Logged out securely.', 'info');
+      });
+
+      // Settings Modal Handlers (Change ID & Password)
+      document.getElementById('open-settings-btn').addEventListener('click', () => {
+        const creds = getCredentials();
+        newUserIdInput.value = creds.id;
+        newUserPassInput.value = creds.pass;
+        settingsModal.classList.remove('hidden');
+      });
+
+      function closeSettingsModal() {
+        settingsModal.classList.add('hidden');
+      }
+
+      document.getElementById('close-settings-btn').addEventListener('click', closeSettingsModal);
+      document.getElementById('cancel-settings-btn').addEventListener('click', closeSettingsModal);
+
+      settingsForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const newId = newUserIdInput.value.trim();
+        const newPass = newUserPassInput.value.trim();
+        if (!newId || !newPass) {
+          showToast('ID and Password cannot be empty.', 'error');
+          return;
+        }
+        localStorage.setItem(CRED_KEY, JSON.stringify({ id: newId, pass: newPass }));
+        headerUserIdEl.textContent = newId;
+        hintIdEl.textContent = newId;
+        hintPassEl.textContent = newPass;
+        closeSettingsModal();
+        showToast('Login ID & Password updated successfully!');
+      });
+
+      // Global Count Toggle Listeners
+      globalDenierBtn.addEventListener('click', () => {
+        calcWarpUnit.value = 'Denier';
+        calcWeftUnit.value = 'Denier';
+        updateLiveCalculator();
+        showToast('Switched both Warp & Weft to Denier (D)', 'info');
+      });
+
+      globalNeBtn.addEventListener('click', () => {
+        calcWarpUnit.value = 'Ne';
+        calcWeftUnit.value = 'Ne';
+        updateLiveCalculator();
+        showToast('Switched both Warp & Weft to Ne (English Count)', 'info');
+      });
+
+      // Input Listeners for Instant Live Calculation
+      [calcWarp, calcWarpUnit, calcWeft, calcWeftUnit, calcReed, calcPick, calcWidth].forEach((el) => {
+        el.addEventListener('input', updateLiveCalculator);
+        el.addEventListener('change', updateLiveCalculator);
+      });
+
+      // Reset Calculator Inputs
+      document.getElementById('reset-calc-btn').addEventListener('click', () => {
+        calcName.value = 'New Quality Sample';
+        calcWarp.value = 60;
+        calcWarpUnit.value = 'Denier';
+        calcWeft.value = 60;
+        calcWeftUnit.value = 'Denier';
+        calcReed.value = 92;
+        calcPick.value = 80;
+        calcWidth.value = 64;
+        updateLiveCalculator();
+        showToast('Calculator reset to Example 1 defaults.', 'info');
+      });
+
+      // Save & Add Current Calculation to Table
+      document.getElementById('add-to-table-btn').addEventListener('click', () => {
+        const warpVal = parseFloat(calcWarp.value) || 0;
+        const weftVal = parseFloat(calcWeft.value) || 0;
+        const reed = parseFloat(calcReed.value) || 0;
+        const pick = parseFloat(calcPick.value) || 0;
+        const width = parseFloat(calcWidth.value) || 0;
+
+        if (warpVal <= 0 || weftVal <= 0 || reed <= 0 || pick <= 0 || width <= 0) {
+          showToast('Please enter valid positive numbers for all fields.', 'error');
+          return;
+        }
+
+        const newRow = {
+          id: Date.now(),
+          name: calcName.value.trim() || `Quality #${savedRows.length + 1}`,
+          warpVal,
+          warpUnit: calcWarpUnit.value,
+          weftVal,
+          weftUnit: calcWeftUnit.value,
+          reed,
+          pick,
+          width
+        };
+
+        savedRows.unshift(newRow);
+        persistRows();
+        renderTable();
+        showToast(`"${newRow.name}" added to GSM Sheet!`);
+      });
+
+      // Table Row Actions (Load into Calculator / Delete Row)
+      gsmTableBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-action');
+        const id = Number(btn.getAttribute('data-id'));
+
+        if (action === 'delete') {
+          savedRows = savedRows.filter((r) => r.id !== id);
+          persistRows();
+          renderTable();
+          showToast('Row removed from sheet.', 'info');
+        } else if (action === 'load') {
+          const row = savedRows.find((r) => r.id === id);
+          if (row) {
+            calcName.value = row.name;
+            calcWarp.value = row.warpVal;
+            calcWarpUnit.value = row.warpUnit;
+            calcWeft.value = row.weftVal;
+            calcWeftUnit.value = row.weftUnit;
+            calcReed.value = row.reed;
+            calcPick.value = row.pick;
+            calcWidth.value = row.width;
+            updateLiveCalculator();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`Loaded "${row.name}" into calculator.`, 'info');
+          }
+        }
+      });
+
+      // Restore Excel Sample Rows
+      document.getElementById('restore-samples-btn').addEventListener('click', () => {
+        savedRows = JSON.parse(JSON.stringify(EXCEL_SAMPLES));
+        persistRows();
+        renderTable();
+        showToast('Excel sample records restored!');
+      });
+
+      // Export CSV Button
+      document.getElementById('export-csv-btn').addEventListener('click', exportTableToCSV);
+
+      // Initialize App on Load
+      window.addEventListener('DOMContentLoaded', () => {
+        checkAuth();
+        loadInitialRows();
+        updateLiveCalculator();
+        renderTable();
+      });
+    })();
+  </script>
+</body>
+</html>
